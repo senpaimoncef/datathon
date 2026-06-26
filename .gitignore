@@ -1,0 +1,54 @@
+# ============================================================
+#  .gitignore — Cellule de Crise (analyse de crise multi-IA)
+# ============================================================
+
+# Secrets / environnement
+.env
+*.local
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environnements virtuels
+venv/
+env/
+.venv/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Données (volumineuses et/ou personnelles)
+data/raw/
+data/*.csv
+data/processed/
+*.sqlite
+*.db
+
+# Logs
+logs/
+*.log
+
+# Exports & rapports générés
+exports/
+rapport_*.pdf
+rapport_*.json
+rapport_*.csv
+rapport_*.html
+data/quality_reports/
+
+# Temp
+temp/
+tmp/
+*.tmp

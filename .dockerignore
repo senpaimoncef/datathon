@@ -1,0 +1,39 @@
+# Secrets
+.env
+*.key
+*.local
+
+# VCS
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environnements virtuels
+venv/
+env/
+.venv/
+
+# Données lourdes & sorties (montées en volume au runtime)
+data/raw/
+data/*.csv
+data/processed/
+data/quality_reports/
+logs/
+exports/
+*.sqlite
+*.db
+
+# Tests & docs (non nécessaires à l'image)
+tests/
+docs/
+*.md
+!README.md
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,36 @@
+# ============================================================
+#  Dépendances — Cellule de Crise (analyse de crise multi-IA)
+#  Installation : pip install -r requirements.txt
+#  (Liste alignée sur les imports réels du projet.)
+# ============================================================
+
+# Frameworks IA / agents
+langchain>=0.3.0,<0.4.0
+langchain-mistralai>=0.2.0,<0.3.0
+langgraph>=0.3.0,<0.4.0
+
+# Interface
+streamlit>=1.40.0,<2.0.0
+
+# Données & visualisation
+pandas>=2.2.0,<3.0.0
+numpy>=1.26.0,<3.0.0
+plotly>=5.24.0,<6.0.0
+matplotlib>=3.8.0,<4.0.0
+wordcloud>=1.9.0,<2.0.0
+textblob>=0.17.0,<1.0.0
+
+# Sentiment / émotions (CamemBERT local)
+transformers>=4.44.0,<5.0.0
+torch>=2.0.0,<3.0.0
+
+# Prétraitement & schéma
+PyYAML>=6.0,<7.0
+openpyxl>=3.1.0,<4.0.0     # lecture des datasets Excel
+chardet>=5.2.0,<6.0.0      # détection d'encodage (optionnel mais recommandé)
+
+# Export PDF
+reportlab>=4.2.0,<5.0.0
+
+# Utilitaires
+python-dotenv>=1.0.0,<2.0.0
