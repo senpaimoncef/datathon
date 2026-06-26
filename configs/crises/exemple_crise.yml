@@ -1,0 +1,23 @@
+crise_id: "exemple_2026"
+organisation: "Organisation Exemple"
+secteur: "générique"
+description: "Modèle de configuration à dupliquer pour une nouvelle crise."
+langue_principale: "fr"
+
+narratifs:
+  - narratif_1
+  - narratif_2
+  - narratif_3
+
+faits_valides:
+  - "Fait vérifiable n°1 à adapter au contexte."
+  - "Fait vérifiable n°2 à adapter au contexte."
+
+mots_interdits:
+  - "complot"
+  - "manipulé"
+
+ton_recommande:
+  - factuel
+  - calme
+  - pédagogique

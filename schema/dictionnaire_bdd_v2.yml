@@ -1,0 +1,101 @@
+# ============================================================
+#  Dictionnaire de données v2 — schéma canonique
+#  Reconstruit à partir des colonnes réelles des datasets.
+#  (Le dictionnaire_bdd(2) d'origine n'était pas présent dans le ZIP.)
+#
+#  Sert de référence au sous-agent de prétraitement :
+#  - mapping des colonnes -> noms canoniques
+#  - types attendus, valeurs autorisées, règles de validation
+#  - règles RGPD (sensibilité, minimisation)
+# ============================================================
+schema_version: "2.0"
+langue_par_defaut: "fr"
+
+# ----------------------------------------------------------------
+# Colonnes BRUTES (issues de l'export Twitter/X)
+# ----------------------------------------------------------------
+colonnes_brutes:
+  id:            {type: string,  description: "Identifiant unique du message",        rgpd: identifiant,        requis: false}
+  Date:          {type: datetime, description: "Horodatage du message",               rgpd: non_perso,          requis: true}
+  Url:           {type: string,  description: "URL du message",                       rgpd: identifiant_indirect, requis: false}
+  Domain:        {type: string,  description: "Domaine source",                       rgpd: non_perso,          requis: false}
+  Sentiment:     {type: category, description: "Sentiment annoté",                    rgpd: non_perso,          requis: true,
+                  valeurs_autorisees: [positive, neutral, negative]}
+  Language:      {type: category, description: "Langue (ISO 639-1)",                  rgpd: non_perso,          requis: false}
+  Country:       {type: category, description: "Pays déclaratif",                     rgpd: perso,              requis: false}
+  City Code:     {type: string,  description: "Code ville",                           rgpd: perso,              requis: false}
+  Author:        {type: string,  description: "Pseudonyme/auteur",                    rgpd: donnee_personnelle, requis: false}
+  City:          {type: string,  description: "Ville déclarative",                    rgpd: perso,              requis: false}
+  Expanded URLs: {type: string,  description: "URLs développées",                     rgpd: identifiant_indirect, requis: false}
+  Likes:         {type: int,     description: "Nombre de likes",                      rgpd: non_perso,          requis: false}
+  Comments:      {type: int,     description: "Nombre de commentaires",               rgpd: non_perso,          requis: false}
+  Shares:        {type: int,     description: "Nombre de partages",                   rgpd: non_perso,          requis: false}
+  Full Text:     {type: text,    description: "Texte brut du message",                rgpd: contenu_public,     requis: true}
+  Gender:        {type: category, description: "Genre supposé (NON fiable)",          rgpd: sensible_potentiel, requis: false,
+                  valeurs_autorisees: [male, female, unknown]}
+  Impressions:   {type: int,     description: "Impressions",                          rgpd: non_perso,          requis: false}
+  Mentioned Authors: {type: string, description: "Auteurs mentionnés",               rgpd: donnee_personnelle, requis: false}
+  X Author ID:   {type: string,  description: "Identifiant auteur X",                 rgpd: identifiant,        requis: false}
+  X Followers:   {type: int,     description: "Abonnés",                              rgpd: perso,              requis: false}
+  X Following:   {type: int,     description: "Abonnements",                          rgpd: perso,              requis: false}
+  X Reply to:    {type: string,  description: "Réponse à",                            rgpd: donnee_personnelle, requis: false}
+  X Repost of:   {type: string,  description: "Repost de",                            rgpd: donnee_personnelle, requis: false}
+  X Posts:       {type: int,     description: "Nombre de posts de l'auteur",          rgpd: perso,              requis: false}
+  X Verified:    {type: bool,    description: "Compte certifié",                      rgpd: non_perso,          requis: false}
+  Reach:         {type: int,     description: "Portée estimée",                       rgpd: non_perso,          requis: false}
+  Engagement Type: {type: category, description: "Type d'engagement",                rgpd: non_perso,          requis: false,
+                  valeurs_autorisees: [REPLY, RETWEET, QUOTE, POST]}
+  Hashtags:      {type: string,  description: "Hashtags",                             rgpd: non_perso,          requis: false}
+
+# ----------------------------------------------------------------
+# Colonnes DÉRIVÉES (produites par le prétraitement)
+# ----------------------------------------------------------------
+colonnes_derivees:
+  Full Text Clean: {type: text,    description: "Texte nettoyé (URLs/mentions/hashtags retirés)", rgpd: contenu_public}
+  text_length:     {type: int,     description: "Longueur du texte nettoyé"}
+  word_count:      {type: int,     description: "Nombre de mots"}
+  crise:           {type: category, description: "Crise rattachée"}
+  narratif:        {type: category, description: "Narratif dominant"}
+  sous_narratif:   {type: category, description: "Sous-narratif"}
+  agressivite:     {type: int,     description: "Niveau d'agressivité",
+                    valeurs_autorisees: [0, 1, 2, 3]}
+  risk_score:      {type: float,   description: "Score de risque 0-100"}
+  priorite:        {type: category, description: "Priorité de réponse",
+                    valeurs_autorisees: [basse, moyenne, haute]}
+  DateOnly:        {type: date,    description: "Date sans heure"}
+  Week:            {type: string,  description: "Semaine ISO"}
+  schema_version:  {type: string,  description: "Version du schéma appliqué"}
+  source_dataset:  {type: string,  description: "Fichier dataset d'origine"}
+  processing_date: {type: datetime, description: "Date de prétraitement"}
+
+# ----------------------------------------------------------------
+# Alias de colonnes (variantes -> nom canonique)
+# ----------------------------------------------------------------
+alias:
+  text: "Full Text"
+  texte: "Full Text"
+  content: "Full Text"
+  message: "Full Text"
+  date: "Date"
+  created_at: "Date"
+  sentiment: "Sentiment"
+  author: "Author"
+  username: "Author"
+  user: "Author"
+  lang: "Language"
+  language: "Language"
+  country: "Country"
+  likes: "Likes"
+  retweets: "Shares"
+  shares: "Shares"
+
+# ----------------------------------------------------------------
+# Règles RGPD
+# ----------------------------------------------------------------
+rgpd:
+  champs_a_pseudonymiser: [Author, X Author ID, Mentioned Authors, X Reply to, X Repost of]
+  champs_a_supprimer_export: [City, City Code, Gender]
+  champs_interdits_llm: [Author, X Author ID, X Followers, X Following, City, City Code, Gender, Url, Expanded URLs]
+  sensibilite:
+    sensible_potentiel: "Genre supposé : ne pas utiliser pour profiler."
+    donnee_personnelle: "Pseudonymiser avant export et avant envoi LLM."

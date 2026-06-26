@@ -1,0 +1,29 @@
+crise_id: "cnc_2026"
+organisation: "CNC"
+secteur: "culture"
+description: "Crise informationnelle autour du CNC (financement, gouvernance)"
+langue_principale: "fr"
+
+narratifs:
+  - argent_public
+  - copinage
+  - politique
+  - identite
+  - financement
+  - gaming_twitch
+
+faits_valides:
+  - "Le CNC finance le secteur du cinéma et de l'audiovisuel."
+  - "Le CNC est financé par des taxes affectées au secteur."
+  - "Les aides du CNC reposent sur des commissions et des critères publics."
+
+mots_interdits:
+  - "complot"
+  - "extrémiste"
+  - "manipulé"
+
+ton_recommande:
+  - factuel
+  - calme
+  - institutionnel
+  - pédagogique
